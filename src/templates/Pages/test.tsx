@@ -40,7 +40,7 @@ describe("<PageTemplate />", () => {
     });
     expect(sourceLink).toHaveAttribute(
       "href",
-      "https://github.com/mtsgsr/world-map"
+      "https://github.com/mtsgsr/wayfarer"
     );
 
     const exploreLink = screen.getByRole("link", { name: /open map/i });

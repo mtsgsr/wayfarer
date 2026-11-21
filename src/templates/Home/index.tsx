@@ -23,7 +23,7 @@ export default function HomeTemplate({ places }: MapProps) {
         title="Wayfarer"
         titleTemplate="%s"
         description="Wayfarer is an interactive world map of travel destinations with photos and notes."
-        canonical="https://mtsgsr-worldmap.vercel.app/"
+        canonical="https://wayfarer.mtsgsr.com/"
       />
       <S.Header>
         <S.Brand>

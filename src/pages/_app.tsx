@@ -28,7 +28,7 @@ function MyApp({ Component, pageProps }: AppProps) {
         openGraph={{
           type: "website",
           locale: "en_US",
-          url: "https://mtsgsr-worldmap.vercel.app/",
+          url: "https://wayfarer.mtsgsr.com/",
           siteName: "Wayfarer",
         }}
         twitter={{

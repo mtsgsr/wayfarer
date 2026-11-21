@@ -1,6 +1,6 @@
 # Wayfarer
 
-Wayfarer displays travel places on an interactive Leaflet world map with destination pages and photo galleries backed by Hygraph.
+Wayfarer displays travel places on an interactive Leaflet world map with destination pages and photo galleries backed by Hygraph. Open the [live Wayfarer map](https://wayfarer.mtsgsr.com) to view the deployed site.
 
 ## Stack
 

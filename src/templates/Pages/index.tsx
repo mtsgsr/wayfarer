@@ -128,7 +128,7 @@ export default function PageTemplate({ page }: PageTemplateProps) {
                   </Link>
                 </S.PrimaryButton>
                 <S.SecondaryButton
-                  href="https://github.com/mtsgsr/world-map"
+                  href="https://github.com/mtsgsr/wayfarer"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
