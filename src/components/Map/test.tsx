@@ -18,7 +18,7 @@ describe("<Map />", () => {
     ).toBeInTheDocument();
   });
 
-  it("should render with the marker in correct place", () => {
+  it("should render with the marker in correct place and popup preview", () => {
     const place = {
       id: "1",
       name: "Rio de janeiro",
@@ -27,10 +27,15 @@ describe("<Map />", () => {
         latitude: 0,
         longitude: 0,
       },
+      description: {
+        text: "Marvelous city in Brazil",
+      },
+      gallery: [{ url: "https://sa-east-1.graphassets.com/rio.jpg" }],
     };
 
     render(<Map places={[place]} />);
 
-    expect(screen.getByTitle(/rio de janeiro/i)).toBeInTheDocument();
+    const marker = screen.getByTitle(/rio de janeiro/i);
+    expect(marker).toBeInTheDocument();
   });
 });

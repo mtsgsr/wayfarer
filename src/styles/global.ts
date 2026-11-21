@@ -61,7 +61,7 @@ const GlobalStyles = createGlobalStyle`
     color: var(--highlight-hover);
   }
 
-  /* Pure Leaflet + OpenStreetMap Dark Theme */
+  /* Leaflet dark map styles */
   .leaflet-container {
     background: var(--background);
     font-family: inherit;
@@ -71,7 +71,7 @@ const GlobalStyles = createGlobalStyle`
     filter: brightness(72%) contrast(112%) saturate(65%);
   }
 
-  /* Custom pulsing map pin */
+  /* Map pin marker */
   .custom-map-pin {
     background: transparent;
     border: none;
@@ -126,7 +126,7 @@ const GlobalStyles = createGlobalStyle`
     }
   }
 
-  /* Dark glassmorphic Leaflet Popups & Controls */
+  /* Leaflet popup and zoom controls */
   .leaflet-popup-content-wrapper,
   .leaflet-popup-tip {
     background: var(--surface-glass);
