@@ -1,32 +1,44 @@
 import { AppProps } from "next/app";
-import Head from "next/head";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { DefaultSeo } from "next-seo";
 import "leaflet/dist/leaflet.css";
 
 import GlobalStyles from "@/styles/global";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-display",
+});
+
 function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <>
-      <Head>
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+    <div
+      className={`${inter.variable} ${plusJakartaSans.variable}`}
+      style={{ height: "100%", fontFamily: inter.style.fontFamily }}
+    >
       <DefaultSeo
+        defaultTitle="Wayfarer"
+        titleTemplate="%s · Wayfarer"
         openGraph={{
           type: "website",
-          locale: "pt_BR",
+          locale: "en_US",
           url: "https://mtsgsr-worldmap.vercel.app/",
-          siteName: "World Map",
+          siteName: "Wayfarer",
         }}
         twitter={{
           handle: "@mtsgsr",
-          site: "@site",
           cardType: "summary_large_image",
         }}
       />
       <GlobalStyles />
       <Component {...pageProps} />
-    </>
+    </div>
   );
 }
 

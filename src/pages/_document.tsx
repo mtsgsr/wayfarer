@@ -30,8 +30,11 @@ export default class MyDocument extends Document {
   }
   render() {
     return (
-      <Html lang="pt-BR">
-        <Head />
+      <Html lang="en">
+        <Head>
+          <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+          <link rel="alternate icon" href="/favicon.ico" />
+        </Head>
         <body>
           <Main />
           <NextScript />
