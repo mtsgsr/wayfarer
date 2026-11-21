@@ -7,18 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "format": "prettier --ignore-path .gitignore \"src/pages/**/*.+(ts|js|tsx)\" --write",
+    "format": "prettier --ignore-path .gitignore \"src/**/*.{ts,tsx,js}\" --write",
     "test": "jest",
     "test:watch": "jest --watch",
     "codegen": "graphql-codegen --config codegen.yml"
   },
-  "lint-staged": {
-    "src/**/*": [
-      "pnpm lint --fix",
-      "pnpm test --findRelatedTests --bail"
-    ]
-  },
   "dependencies": {
+    "@graphql-typed-document-node/core": "^3.2.0",
     "@styled-icons/evaicons-outline": "^10.46.0",
     "graphql": "^16.6.0",
     "graphql-request": "^5.2.0",
@@ -32,11 +27,8 @@
   },
   "devDependencies": {
     "@babel/core": "^7.21.0",
-    "@graphql-codegen/add": "^4.0.1",
     "@graphql-codegen/cli": "3.2.2",
     "@graphql-codegen/client-preset": "2.1.1",
-    "@graphql-codegen/typescript": "^3.0.2",
-    "@graphql-codegen/typescript-operations": "^3.0.2",
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^14.0.0",
     "@types/jest": "^29.4.0",
@@ -47,7 +39,7 @@
     "@types/styled-components": "^5.1.26",
     "@types/testing-library__jest-dom": "^5.14.5",
     "eslint": "^8.35.0",
-    "eslint-config-next": "^13.2.3",
+    "eslint-config-next": "13.2.3",
     "eslint-config-prettier": "^8.7.0",
     "eslint-plugin-prettier": "^4.2.1",
     "husky": "^8.0.0",
