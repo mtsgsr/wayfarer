@@ -21,7 +21,7 @@ export default function Page({ page }: PageTemplateProps) {
 
 export async function getStaticPaths() {
   const { pages } = await client.request<GetPagesQuery>(GET_PAGES, {
-    first: 3,
+    first: 50,
   });
 
   const paths = pages.map(({ slug }) => ({
@@ -43,5 +43,6 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     props: {
       page,
     },
+    revalidate: 60,
   };
 };

@@ -6,9 +6,9 @@ import Loading from "@/components/Loading";
 import client from "@/graphql/client";
 import {
   GetPlaceBySlugQuery,
-  GetPlacesQuery,
+  GetPlacesSlugsQuery,
 } from "@/graphql/generated/graphql";
-import { GET_PLACES, GET_PLACE_BY_SLUG } from "@/graphql/queries";
+import { GET_PLACES_SLUGS, GET_PLACE_BY_SLUG } from "@/graphql/queries";
 
 import PlaceTemplate, { PlaceTemplateProps } from "@/templates/Places";
 
@@ -23,9 +23,12 @@ export default function Place({ place }: PlaceTemplateProps) {
 }
 
 export async function getStaticPaths() {
-  const { places } = await client.request<GetPlacesQuery>(GET_PLACES, {
-    first: 3,
-  });
+  const { places } = await client.request<GetPlacesSlugsQuery>(
+    GET_PLACES_SLUGS,
+    {
+      first: 50,
+    }
+  );
 
   const paths = places.map(({ slug }) => ({
     params: {
@@ -49,5 +52,6 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     props: {
       place,
     },
+    revalidate: 60,
   };
 };
