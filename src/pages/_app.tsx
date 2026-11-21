@@ -1,22 +1,15 @@
 import { AppProps } from "next/app";
 import Head from "next/head";
+import { DefaultSeo } from "next-seo";
+import "leaflet/dist/leaflet.css";
 
 import GlobalStyles from "@/styles/global";
-
-import { DefaultSeo } from "next-seo";
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
     <>
       <Head>
         <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link
-          rel="stylesheet"
-          href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
-          integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI="
-          crossOrigin=""
-        />
       </Head>
       <DefaultSeo
         openGraph={{

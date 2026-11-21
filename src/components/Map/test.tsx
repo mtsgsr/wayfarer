@@ -1,6 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import Map from ".";
 
+jest.mock("next/router", () => ({
+  useRouter: () => ({
+    push: jest.fn(),
+  }),
+}));
+
 describe("<Map />", () => {
   it("should render without any marker", () => {
     render(<Map />);

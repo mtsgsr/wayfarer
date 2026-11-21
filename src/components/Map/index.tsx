@@ -1,5 +1,18 @@
 import { useRouter } from "next/router";
+import L from "leaflet";
 import { MapContainer, TileLayer, Marker } from "react-leaflet";
+import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
+
+const getAssetUrl = (asset: string | { src: string }) =>
+  typeof asset === "string" ? asset : asset.src;
+
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: getAssetUrl(markerIcon2x),
+  iconUrl: getAssetUrl(markerIcon),
+  shadowUrl: getAssetUrl(markerShadow),
+});
 
 type Place = {
   id: string;
@@ -20,7 +33,7 @@ const MAPBOX_USERID = process.env.NEXT_PUBLIC_MAPBOX_USERID;
 const MAPBOX_STYLEID = process.env.NEXT_PUBLIC_MAPBOX_STYLEID;
 
 const CustomTileLayer = () => {
-  return MAPBOX_API_KEY ? (
+  return MAPBOX_API_KEY && MAPBOX_USERID && MAPBOX_STYLEID ? (
     <TileLayer
       attribution='© <a href="https://apps.mapbox.com/feedback/">Mapbox</a> © <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       url={`https://api.mapbox.com/styles/v1/${MAPBOX_USERID}/${MAPBOX_STYLEID}/tiles/256/{z}/{x}/{y}@2x?access_token=${MAPBOX_API_KEY}`}
@@ -43,8 +56,8 @@ const Map = ({ places }: MapProps) => {
       style={{ height: "100%", width: "100%" }}
       minZoom={3}
       maxBounds={[
-        [-180, 180],
-        [180, -180],
+        [-90, -180],
+        [90, 180],
       ]}
       maxBoundsViscosity={1}
     >

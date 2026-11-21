@@ -9,18 +9,18 @@ import * as S from "./styles";
 
 type ImageProps = {
   url: string;
-  height: number;
-  width: number;
+  height?: number | null;
+  width?: number | null;
 };
 
 export type PlaceTemplateProps = {
   place: {
     slug: string;
     name: string;
-    description: {
+    description?: {
       html: string;
       text: string;
-    };
+    } | null;
     gallery: ImageProps[];
   };
 };
@@ -28,7 +28,7 @@ export type PlaceTemplateProps = {
 export default function PlaceTemplate({ place }: PlaceTemplateProps) {
   return (
     <>
-      <NextSeo title={place.name} description={place.description.text} />
+      <NextSeo title={place.name} description={place.description?.text || ""} />
       <LinkWrapper href="/">
         <CloseOutline size={32} aria-label="Voltar para o mapa" />
       </LinkWrapper>
@@ -48,7 +48,7 @@ export default function PlaceTemplate({ place }: PlaceTemplateProps) {
                 width={1000}
                 height={600}
                 quality={75}
-                draggable="false"
+                draggable={false}
               />
             ))}
           </S.Gallery>

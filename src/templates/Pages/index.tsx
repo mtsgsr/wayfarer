@@ -22,7 +22,7 @@ export default function PageTemplate({ page }: PageTemplateProps) {
       <NextSeo title={page.heading} description={page.body.text} />
       <S.Content>
         <LinkWrapper href="/">
-          <CloseOutline size={32} />
+          <CloseOutline size={32} aria-label="Voltar para o mapa" />
         </LinkWrapper>
         <S.Heading>{page.heading}</S.Heading>
         <S.Body>
