@@ -33,7 +33,7 @@ describe("<PageTemplate />", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/travel notes and photos/i)).toBeInTheDocument();
     expect(screen.getByText(/how it works/i)).toBeInTheDocument();
-    expect(screen.getByText(/next\.js 13/i)).toBeInTheDocument();
+    expect(screen.getByText(/next\.js 15/i)).toBeInTheDocument();
 
     const sourceLink = screen.getByRole("link", {
       name: /view source on github/i,

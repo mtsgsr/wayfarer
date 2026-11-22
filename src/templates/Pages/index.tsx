@@ -53,7 +53,7 @@ const HIGHLIGHTS = [
 ];
 
 const TECH_STACK = [
-  "Next.js 13",
+  "Next.js 15",
   "React 18",
   "TypeScript",
   "Styled Components",

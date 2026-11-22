@@ -6,10 +6,10 @@ Wayfarer displays travel places on an interactive Leaflet world map with destina
 
 Wayfarer uses these packages and tools:
 
-- Next.js 13.2.3 with the Pages Router, React 18.2.0, and TypeScript 4.9.5
+- Next.js 15.5.29 with the Pages Router, React 18.2.0, and TypeScript 4.9.5
 - Leaflet 1.9.4 and React-Leaflet 4.2.1
 - Styled Components 5.3.11 and Google Fonts (`Inter` and `Plus Jakarta Sans`) via `next/font/google`
-- Hygraph GraphQL API, `graphql-request` 5.2.0, and GraphQL Code Generator 3.2.2
+- Hygraph GraphQL API, `graphql-request` 5.2.0, and GraphQL Code Generator 8.0.0
 - `next-seo` 5.15.0 for page metadata
 - Jest 29.7.0, React Testing Library 14, ESLint 8, Prettier 2, and Husky with `lint-staged`
 
@@ -39,7 +39,7 @@ Wayfarer pairs a dark map canvas with modular detail templates:
 
 Install these tools and services before you run Wayfarer locally:
 
-- Node.js 20 or newer
+- Node.js 22.22.1 or newer
 - pnpm 12.21.0
 - A Hygraph project with `Page` and `Place` models
 
